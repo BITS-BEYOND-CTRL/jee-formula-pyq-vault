@@ -5,9 +5,11 @@ tracker for JEE Main.
 
 ## Features
 
-- 67 built-in Physics, Chemistry and Maths formula cards
+- 100 built-in Physics, Chemistry and Maths formula cards
 - Flip-card recall mode with Know / Don't know tracking
-- Weak-formula deck and daily 10-card challenge
+- Weak-formula deck, spaced-revision due dates, confidence ratings, 60-second sprint and daily 10-card challenge
+- Animated lo-fi focus room with four scenes, interactive lamp/window/vinyl/cat, generated lo-fi and rain audio, focus timer and full-screen mode
+- Advanced analytics: subject mastery, weakest chapters, PYQ trend, pace, 14-day heatmap and achievements
 - Searchable formula library with conditions and common traps
 - Custom formula cards
 - PYQ practice logging by subject, chapter, paper year, accuracy and time

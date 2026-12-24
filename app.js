@@ -68,16 +68,50 @@ const FORMULAS=[
 ["Maths","Probability","Bayes theorem","P(A|B)=P(B|A)P(A)/P(B)","Update probability using evidence.","Denominator includes all causes of B."],
 ["Maths","Statistics","Mean and variance","Mean=Σx/n; Var=Σx²/n−mean²","Population variance formula.","Standard deviation=√variance."],
 ["Maths","Trigonometry","Core identities","sin²θ+cos²θ=1; sin2θ=2sinθcosθ; cos2θ=2cos²θ−1","Use quadrant for signs.","tan2θ=2tanθ/(1−tan²θ)."]
+,["Physics","Units Measurements","Dimensional analysis","Check dimensions on both sides; dimensionless constants cannot be found by dimensions alone","Useful for checking formula validity.","Angles and ratios are dimensionless."],
+["Physics","Properties of Matter","Young modulus","Y=(F/A)/(ΔL/L)","Stress divided by longitudinal strain.","Valid within elastic limit."],
+["Physics","Fluid Mechanics","Bernoulli equation","P+½ρv²+ρgh=constant","Steady, incompressible, non-viscous flow along streamline.","Pressure is lower where speed is higher at same height."],
+["Physics","Surface Tension","Excess pressure","Drop: ΔP=2T/R; soap bubble: ΔP=4T/R","Bubble has two surfaces.","Do not mix drop and bubble formulas."],
+["Physics","Kinetic Theory","RMS speed","v_rms=√(3RT/M)=√(3kT/m)","M is molar mass in kg/mol for SI.","Average speed is √(8RT/πM)."],
+["Physics","Electromagnetic Waves","EM wave relation","c=1/√(μ₀ε₀); E₀/B₀=c","Electric and magnetic fields are perpendicular.","EM waves carry momentum and energy."],
+["Physics","Dual Nature","Photon energy momentum","E=hf=hc/λ; p=h/λ","Photon rest mass is zero.","Use λ in metres for SI energy."],
+["Physics","Nuclei","Radioactive decay","N=N₀e^(−λt); t½=ln2/λ","λ is decay constant.","Activity A=λN."],
+["Chemistry","Periodic Table","Atomic radius trend","Radius generally decreases across a period and increases down a group","Effective nuclear charge rises across period.","Exceptions occur due to shielding and subshell effects."],
+["Chemistry","p-Block","Oxidation state trend","Inert-pair effect increases down p-block groups","Heavier elements favour lower oxidation state.","Especially important for Pb and Bi compounds."],
+["Chemistry","d f Block","Magnetic moment","μ=√[n(n+2)] BM","n is number of unpaired electrons.","Spin-only formula."],
+["Chemistry","Practical Chemistry","Salt analysis clue","Brown ring test indicates nitrate; chromyl chloride test indicates chloride","Confirmatory tests need correct conditions.","Do not rely on colour alone without procedure."],
+["Chemistry","Solutions","Raoult law","P_solution=x_solvent P°_solvent","Ideal solution with non-volatile solute.","Relative lowering equals solute mole fraction."],
+["Chemistry","Surface Chemistry","Adsorption isotherm","Freundlich: x/m=kP^(1/n)","Empirical adsorption relation.","Adsorption is surface phenomenon; absorption is bulk."],
+["Chemistry","Organic Nitrogen","Diazonium coupling","Ar-N₂⁺ couples with phenol/aniline to form azo dye","Keep diazonium salt cold.","Diazonium salts are unstable when warm/dry."],
+["Chemistry","Biomolecules","Glucose test","Glucose reduces Tollens and Fehling reagents","Open-chain aldehyde form explains reducing behaviour.","Sucrose is non-reducing."],
+["Maths","Relations Functions","Injective surjective","Injective: distinct inputs → distinct outputs; surjective: range=codomain","Bijective means both.","Check domain before deciding."],
+["Maths","Inverse Trigonometry","Principal values","sin⁻¹x∈[−π/2,π/2]; cos⁻¹x∈[0,π]; tan⁻¹x∈(−π/2,π/2)","Principal branch definitions.","Inverse identities need domain restrictions."],
+["Maths","Matrices","Determinant properties","|kA|=kⁿ|A| for n×n matrix; |AB|=|A||B|","Row swap changes sign.","Identical rows make determinant zero."],
+["Maths","Binomial","Binomial coefficient sum","ΣⁿCᵣ=2ⁿ; alternating sum=0","From (1+1)ⁿ and (1−1)ⁿ.","Middle coefficient is largest."],
+["Maths","Sequences","AM GM HM","AM≥GM≥HM for positive numbers","Equality when numbers are equal.","GM=√(ab) for two positive numbers."],
+["Maths","Limits","Exponential limit","lim(n→∞)(1+x/n)ⁿ=e^x","Standard exponential limit.","Check form 1^∞ before applying."],
+["Maths","Differentiation","Logarithmic differentiation","Differentiate ln y when variable is in exponent","Useful for x^x type functions.","Remember derivative of ln|y| is y'/y."],
+["Maths","Integrals","Area under curve","Area=∫ₐᵇ |f(x)|dx for area with x-axis","Split where function changes sign.","Signed integral can cancel area."],
+["Maths","Differential Equations","Variable separable","dy/dx=f(x)g(y) → ∫dy/g(y)=∫f(x)dx","Separate variables before integrating.","Watch division by expressions that may be zero."],
+["Maths","Coordinate Geometry","Angle between lines","tanθ=|(m₁−m₂)/(1+m₁m₂)|","For slopes m₁,m₂.","Perpendicular when m₁m₂=−1."],
+["Maths","Parabola Ellipse Hyperbola","Ellipse basics","x²/a²+y²/b²=1; c²=a²−b² (a>b); e=c/a","Foci at (±c,0) for horizontal major axis.","For hyperbola c²=a²+b²."],
+["Maths","3D Geometry","Plane distance","Distance from point to plane ax+by+cz+d=0 is |ax₁+by₁+cz₁+d|/√(a²+b²+c²)","Normal vector is (a,b,c).","Parallel planes have proportional normals."],
+["Maths","Vectors","Scalar triple product","Volume of parallelepiped=|[a b c]|","Zero means coplanar vectors.","Cyclic order preserves sign."],
+["Maths","Probability","Conditional probability","P(A|B)=P(A∩B)/P(B)","Given B has occurred.","Independent events: P(A∩B)=P(A)P(B)."],
+["Maths","Statistics","Correlation coefficient","r=Cov(X,Y)/(σxσy); −1≤r≤1","Measures linear association.","Correlation does not prove causation."],
+["Maths","Trigonometry","Sine cosine rules","a/sinA=b/sinB=c/sinC=2R; c²=a²+b²−2ab cosC","Triangle ABC with circumradius R.","Cosine rule reduces to Pythagoras at C=90°."],
+["Maths","Complex Numbers","Cube roots of unity","1+ω+ω²=0; ω³=1","ω=e^(2πi/3).","Product of all cube roots is 1."]
+
 ].map((f,i)=>({id:"formula-"+i,subject:f[0],chapter:f[1],title:f[2],formula:f[3],notes:f[4],trap:f[5],custom:false}));
 const KEY="jee-formula-pyq-vault-v1";
 const today=()=>new Date().toLocaleDateString("en-CA");
 const cleanText=(v,max)=>typeof v==="string"?v.slice(0,max):"";
 const cleanNum=(v,min,max)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):min;
-function defaultState(){return{version:1,theme:"light",animations:true,progress:{},custom:[],pyq:[],reviews:{},lastReviewDate:"",streak:0}}
+function defaultState(){return{version:2,theme:"light",animations:true,scene:"rainy",progress:{},custom:[],pyq:[],reviews:{},lastReviewDate:"",streak:0}}
 function sanitize(input){
  const s=defaultState(); if(!input||typeof input!=="object")return s;
- s.theme=input.theme==="dark"?"dark":"light"; s.animations=input.animations!==false;
- if(input.progress&&typeof input.progress==="object")for(const[k,v]of Object.entries(input.progress).slice(0,1000)){if(v&&typeof v==="object")s.progress[cleanText(k,80)]={status:["known","weak"].includes(v.status)?v.status:"new",reviews:cleanNum(v.reviews,0,10000),last:cleanText(v.last,20)}}
+ s.theme=input.theme==="dark"?"dark":"light"; s.animations=input.animations!==false; s.scene=["rainy","sakura","sunset","forest"].includes(input.scene)?input.scene:"rainy";
+ if(input.progress&&typeof input.progress==="object")for(const[k,v]of Object.entries(input.progress).slice(0,1000)){if(v&&typeof v==="object")s.progress[cleanText(k,80)]={status:["known","weak"].includes(v.status)?v.status:"new",reviews:cleanNum(v.reviews,0,10000),last:cleanText(v.last,20),confidence:cleanNum(v.confidence,0,5),due:cleanText(v.due,20)}}
  if(Array.isArray(input.custom))s.custom=input.custom.slice(0,300).map((f,i)=>({id:"custom-"+i+"-"+cleanText(f.id,40),subject:["Physics","Chemistry","Maths"].includes(f.subject)?f.subject:"Physics",chapter:cleanText(f.chapter,60),title:cleanText(f.title,80),formula:cleanText(f.formula,180),notes:cleanText(f.notes,220),trap:"Custom card",custom:true})).filter(f=>f.title&&f.formula);
  if(Array.isArray(input.pyq))s.pyq=input.pyq.slice(0,500).map((p,i)=>({id:"pyq-"+i,subject:["Physics","Chemistry","Maths"].includes(p.subject)?p.subject:"Physics",chapter:cleanText(p.chapter,70),year:cleanNum(p.year,2000,2027),attempted:cleanNum(p.attempted,1,300),correct:0,minutes:cleanNum(p.minutes,1,600),notes:cleanText(p.notes,300),date:cleanText(p.date,20)})).map((p,i)=>({...p,correct:Math.min(p.attempted,cleanNum(input.pyq[i].correct,0,300))}));
  if(input.reviews&&typeof input.reviews==="object")for(const[k,v]of Object.entries(input.reviews).slice(0,730))s.reviews[cleanText(k,20)]=cleanNum(v,0,10000);
@@ -92,19 +126,21 @@ function applyTheme(){document.documentElement.dataset.theme=state.theme;$("#the
 function dailyCards(){const d=today();let seed=[...d].reduce((a,c)=>a+c.charCodeAt(0),0);const cards=[...allCards()];for(let i=cards.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=Math.floor(seed/233280*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}return cards.slice(0,10)}
 function buildDeck(keepId){
  const subject=$("#deckSubject").value,mode=$("#deckMode").value;
- deck=mode==="daily"?dailyCards():allCards().filter(c=>(subject==="All"||c.subject===subject)&&(mode==="all"||statusOf(c.id)===mode||(mode==="new"&&statusOf(c.id)==="new")));
+ deck=mode==="daily"?dailyCards():allCards().filter(c=>(subject==="All"||c.subject===subject)&&(mode==="all"||mode==="sprint"||statusOf(c.id)===mode||(mode==="new"&&statusOf(c.id)==="new")||(mode==="due"&&isDue(c.id)))); if(mode==="sprint")deck=[...deck].sort(()=>Math.random()-.5).slice(0,20);
  if(mode==="daily"&&subject!=="All")deck=deck.filter(c=>c.subject===subject);
  deckIndex=keepId?Math.max(0,deck.findIndex(c=>c.id===keepId)):0;renderCard();
 }
+function isDue(id){const p=state.progress[id];return !p||!p.due||p.due<=today()}
+function dueDateFor(confidence,status){const days=status==="weak"?1:[1,1,2,4,7,14][confidence]||4;const d=new Date();d.setDate(d.getDate()+days);return d.toLocaleDateString("en-CA")}
 function renderCard(){
  const card=deck[deckIndex];$("#flashcard").classList.remove("flipped");
  if(!card){$("#cardSubject").textContent="Vault";$("#cardChapter").textContent="No cards";$("#cardTitle").textContent="Nothing here yet";$("#cardPrompt").textContent="Change filters or add a custom formula.";$("#cardFormula").textContent="—";$("#cardNotes").textContent="";$("#cardTrap").textContent="";$("#deckPosition").textContent="0 / 0";$("#deckProgress").style.width="0%";return}
  $("#cardSubject").textContent=card.subject;$("#cardChapter").textContent=card.chapter;$("#cardTitle").textContent=card.title;$("#cardPrompt").textContent="Recall the formula, conditions and common trap.";$("#cardFormula").textContent=card.formula;$("#cardNotes").textContent=card.notes;$("#cardTrap").textContent="Trap: "+card.trap;$("#cardStatus").textContent=statusOf(card.id);
- $("#deckPosition").textContent=(deckIndex+1)+" / "+deck.length;$("#deckProgress").style.width=((deckIndex+1)/deck.length*100)+"%";
+ const prog=state.progress[card.id];document.querySelectorAll(".confidence-button").forEach(b=>b.classList.toggle("active",Number(b.dataset.confidence)===(prog?.confidence||0)));$("#dueText").textContent=prog?.due?("Next review: "+prog.due):"New card — due now.";$("#deckPosition").textContent=(deckIndex+1)+" / "+deck.length;$("#deckProgress").style.width=((deckIndex+1)/deck.length*100)+"%";
 }
 function mark(status){
  const card=deck[deckIndex];if(!card)return;
- const old=state.progress[card.id]||{reviews:0};state.progress[card.id]={status,reviews:(old.reviews||0)+1,last:today()};
+ const old=state.progress[card.id]||{reviews:0};const confidence=status==="known"?Math.max(old.confidence||3,3):Math.min(old.confidence||2,2);state.progress[card.id]={status,reviews:(old.reviews||0)+1,last:today(),confidence,due:dueDateFor(confidence,status)};if(status==="known")confetti();
  const d=today();state.reviews[d]=(state.reviews[d]||0)+1;
  if(state.lastReviewDate!==d){const yesterday=new Date(Date.now()-86400000).toLocaleDateString("en-CA");state.streak=state.lastReviewDate===yesterday?state.streak+1:1;state.lastReviewDate=d}
  save();renderAll(false);
@@ -134,7 +170,7 @@ function renderPyq(){
  if(!state.pyq.length){list.innerHTML="<p class='empty'>No PYQ sets logged yet. Your first set starts the streak.</p>";return}
  [...state.pyq].reverse().slice(0,8).forEach(p=>{const item=document.createElement("article");item.className="pyq-item";const pct=Math.round(p.correct/p.attempted*100);item.innerHTML="<header><strong></strong><span></span></header><p></p><div class='button-row'><button class='button small' type='button'>Delete</button></div>";item.querySelector("strong").textContent=p.subject+" · "+p.chapter;item.querySelector("header span").textContent=pct+"%";item.querySelector("p").textContent=p.year+" paper · "+p.correct+"/"+p.attempted+" correct · "+p.minutes+" min"+(p.notes?" · "+p.notes:"");item.querySelector("button").addEventListener("click",()=>{state.pyq=state.pyq.filter(x=>x.id!==p.id);save();renderAll(false)});list.append(item)});
 }
-function renderAll(rebuild=true){applyTheme();renderStats();renderLibrary();renderPyq();if(rebuild)buildDeck(deck[deckIndex]?.id);else renderCard()}
+function renderAll(rebuild=true){applyTheme();renderStats();renderLibrary();renderPyq();renderAnalytics();applyScene();if(rebuild)buildDeck(deck[deckIndex]?.id);else renderCard()}
 $("#flashcard").addEventListener("click",()=>$("#flashcard").classList.toggle("flipped"));
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#flashcard").classList.toggle("flipped")}});
 $("#prevCard").addEventListener("click",()=>{if(deck.length){deckIndex=(deckIndex-1+deck.length)%deck.length;renderCard()}});
@@ -153,5 +189,131 @@ $("#importBackup").addEventListener("change",async e=>{const file=e.target.files
 $("#resetVault").addEventListener("click",()=>{if(confirm("Reset all formula progress and PYQ logs on this device?")){state=defaultState();save();renderAll();$("#backupStatus").textContent="Vault reset."}});
 const observer="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("revealed");observer.unobserve(e.target)}}),{threshold:.08}):null;
 document.querySelectorAll(".panel,.stat").forEach(el=>{el.classList.add("reveal");if(observer)observer.observe(el);else el.classList.add("revealed")});
-renderAll();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+
+/* Advanced analytics */
+function accuracyRows(container,rows){
+ container.replaceChildren();
+ for(const row of rows){const el=document.createElement("div");el.className="accuracy-row";el.innerHTML="<span></span><div class='progress-track'><span></span></div><strong></strong>";el.children[0].textContent=row.label;el.querySelector(".progress-track span").style.width=row.percent+"%";el.querySelector("strong").textContent=row.percent+"%";container.append(el)}
+}
+function renderAnalytics(){
+ const cards=allCards();
+ accuracyRows($("#subjectMastery"),["Physics","Chemistry","Maths"].map(subject=>{const list=cards.filter(c=>c.subject===subject);return{label:subject,percent:list.length?Math.round(list.filter(c=>statusOf(c.id)==="known").length/list.length*100):0}}));
+ const chapters=new Map();
+ for(const card of cards){const key=card.subject+" · "+card.chapter;const row=chapters.get(key)||{key,total:0,weak:0,newCount:0};row.total++;if(statusOf(card.id)==="weak")row.weak++;if(statusOf(card.id)==="new")row.newCount++;chapters.set(key,row)}
+ const weak=[...chapters.values()].filter(r=>r.weak||r.newCount).sort((a,b)=>(b.weak*2+b.newCount)-(a.weak*2+a.newCount)).slice(0,5);
+ $("#weakChapters").replaceChildren(...(weak.length?weak.map(r=>{const el=document.createElement("div");el.className="rank-item";el.innerHTML="<span></span><strong></strong>";el.children[0].textContent=r.key;el.children[1].textContent=r.weak+" weak · "+r.newCount+" new";return el}):[Object.assign(document.createElement("p"),{className:"empty",textContent:"No weak chapters. Excellent."})]));
+ const attempted=state.pyq.reduce((a,p)=>a+p.attempted,0),correct=state.pyq.reduce((a,p)=>a+p.correct,0),minutes=state.pyq.reduce((a,p)=>a+p.minutes,0);
+ const accuracy=attempted?Math.round(correct/attempted*100):0,pace=attempted?(minutes/attempted).toFixed(1):"—";
+ const chapterMap=new Map();for(const p of state.pyq){const r=chapterMap.get(p.chapter)||{attempted:0,correct:0};r.attempted+=p.attempted;r.correct+=p.correct;chapterMap.set(p.chapter,r)}
+ const weakest=[...chapterMap.entries()].sort((a,b)=>a[1].correct/a[1].attempted-b[1].correct/b[1].attempted)[0];
+ const insights=[[accuracy+"%","overall accuracy"],[pace+" min","per question"],[state.pyq.length,"practice sets"],[weakest?weakest[0]:"—","weakest PYQ chapter"]];
+ $("#pyqInsights").replaceChildren(...insights.map(([value,label])=>{const el=document.createElement("div");el.className="insight";el.innerHTML="<strong></strong><span></span>";el.querySelector("strong").textContent=value;el.querySelector("span").textContent=label;return el}));
+ const trend=$("#pyqTrend");trend.replaceChildren();
+ const recent=state.pyq.slice(-10);
+ if(!recent.length)trend.innerHTML="<p class='empty'>Log PYQ sets to see your accuracy trend.</p>";
+ recent.forEach((p,i)=>{const pct=Math.round(p.correct/p.attempted*100);const bar=document.createElement("div");bar.className="trend-bar";bar.style.height=Math.max(8,pct)+"%";bar.style.animationDelay=i*60+"ms";bar.innerHTML="<span>"+pct+"%</span>";bar.title=p.subject+" · "+p.chapter;trend.append(bar)});
+ const heat=$("#reviewHeatmap");heat.replaceChildren();
+ for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=d.toLocaleDateString("en-CA"),count=state.reviews[key]||0;const cell=document.createElement("span");cell.className="heat-cell";cell.dataset.level=count===0?0:count<5?1:count<10?2:count<20?3:4;cell.title=key+": "+count+" reviews";heat.append(cell)}
+ const known=cards.filter(c=>statusOf(c.id)==="known").length;
+ const badges=[["First review",Object.values(state.reviews).some(v=>v>0)],["10 known",known>=10],["50 known",known>=50],["100 PYQs",attempted>=100],["80% PYQ accuracy",attempted>=20&&accuracy>=80],["7-day streak",state.streak>=7]];
+ $("#achievements").replaceChildren(...badges.map(([label,earned])=>{const el=document.createElement("span");el.className="badge"+(earned?" earned":"");el.textContent=(earned?"★ ":"☆ ")+label;return el}));
+}
+document.querySelectorAll(".confidence-button").forEach(button=>button.addEventListener("click",()=>{
+ const card=deck[deckIndex];if(!card)return;const confidence=Number(button.dataset.confidence);const status=confidence<=2?"weak":"known";
+ const old=state.progress[card.id]||{reviews:0};state.progress[card.id]={status,reviews:(old.reviews||0)+1,last:today(),confidence,due:dueDateFor(confidence,status)};
+ const d=today();state.reviews[d]=(state.reviews[d]||0)+1;if(state.lastReviewDate!==d){const y=new Date(Date.now()-86400000).toLocaleDateString("en-CA");state.streak=state.lastReviewDate===y?state.streak+1:1;state.lastReviewDate=d}
+ save();if(status==="known")confetti();renderAll(false);if(deckIndex<deck.length-1){deckIndex++;renderCard()}
+}));
+let sprintTimer=null,sprintLeft=0;
+$("#deckMode").addEventListener("change",()=>{
+ clearInterval(sprintTimer);$("#sprintClock").textContent="";
+ if($("#deckMode").value==="sprint"){sprintLeft=60;$("#sprintClock").textContent="Sprint: 60s";sprintTimer=setInterval(()=>{sprintLeft--;$("#sprintClock").textContent=sprintLeft>0?"Sprint: "+sprintLeft+"s":"Sprint complete";if(sprintLeft<=0){clearInterval(sprintTimer);confetti()}},1000)}
+});
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(e.key.toLowerCase()==="k")mark("known");else if(e.key.toLowerCase()==="w")mark("weak");
+ else if(e.key==="ArrowRight")$("#nextCard").click();else if(e.key==="ArrowLeft")$("#prevCard").click();
+ else if(/^[1-5]$/.test(e.key))document.querySelector('[data-confidence="'+e.key+'"]').click();
+});
+function confetti(){
+ if(!state.animations||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const colors=["#3157d5","#7c5cff","#ffb020","#ec4899","#22c55e"];
+ for(let i=0;i<28;i++){const piece=document.createElement("span");piece.className="confetti";piece.style.left=(45+Math.random()*10)+"vw";piece.style.top="32vh";piece.style.background=colors[i%colors.length];piece.style.setProperty("--dx",(Math.random()*320-160)+"px");document.body.append(piece);setTimeout(()=>piece.remove(),1300)}
+}
+
+/* Original lo-fi room + generated audio */
+const sceneMessages={rainy:"Rain outside, warm lamp inside. Recall one formula.",sakura:"Sakura dawn. One card, one calm breath, one small win.",sunset:"Golden-hour focus. Finish the weak deck, then rest.",forest:"Forest morning. Fresh mind, clear target, steady progress."};
+function applyScene(){
+ const scene=$("#lofiScene");if(!scene)return;
+ scene.className="lofi-scene scene-"+state.scene+(scene.classList.contains("lamp-off")?" lamp-off":"")+(window.__vaultPlaying?" playing":"");
+ $("#sceneMessage").textContent=sceneMessages[state.scene];
+ document.querySelectorAll(".scene-button").forEach(b=>b.classList.toggle("primary",b.dataset.scene===state.scene));
+ const particles=$("#sceneParticles");particles.replaceChildren();
+ for(let i=0;i<30;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.animationDuration=(5+Math.random()*7)+"s";p.style.animationDelay=(-Math.random()*8)+"s";particles.append(p)}
+}
+document.querySelectorAll(".scene-button").forEach(b=>b.addEventListener("click",()=>{state.scene=b.dataset.scene;save();applyScene()}));
+$("#sceneWindow").addEventListener("click",()=>{const order=["rainy","sakura","sunset","forest"];state.scene=order[(order.indexOf(state.scene)+1)%order.length];save();applyScene()});
+$("#sceneLamp").addEventListener("click",()=>{const scene=$("#lofiScene");scene.classList.toggle("lamp-off");$("#sceneMessage").textContent=scene.classList.contains("lamp-off")?"Lamp off. City lights stay steady and warm.":sceneMessages[state.scene]});
+$("#sceneCat").addEventListener("click",()=>{$("#sceneMessage").textContent="Meow. The cat believes in your JEE rank.";playMeow()});
+$("#fullscreenFocus").addEventListener("click",async()=>{const panel=$("#focusRoom");try{if(document.fullscreenElement)await document.exitFullscreen();else await panel.requestFullscreen()}catch{panel.scrollIntoView({behavior:"smooth"})}});
+let focusSeconds=25*60,focusTimer=null;
+function renderFocusClock(){$("#sceneClock").textContent=String(Math.floor(focusSeconds/60)).padStart(2,"0")+":"+String(focusSeconds%60).padStart(2,"0")}
+$("#timerToggle").addEventListener("click",()=>{
+ if(focusTimer){clearInterval(focusTimer);focusTimer=null;$("#timerToggle").textContent="Resume focus";return}
+ $("#timerToggle").textContent="Pause focus";
+ focusTimer=setInterval(()=>{focusSeconds=Math.max(0,focusSeconds-1);renderFocusClock();if(focusSeconds===0){clearInterval(focusTimer);focusTimer=null;$("#timerToggle").textContent="Start 25-min focus";focusSeconds=25*60;confetti();$("#sceneMessage").textContent="Focus complete. Take a proper break."}},1000);
+});
+renderFocusClock();
+const audio={ctx:null,master:null,playing:false,rain:false,musicTimer:null,rainSource:null,rainGain:null,step:0};
+function ensureAudio(){
+ if(audio.ctx)return true;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ audio.ctx=new AC();audio.master=audio.ctx.createGain();audio.master.gain.value=$("#volumeSlider").value/100*.8;
+ const comp=audio.ctx.createDynamicsCompressor();audio.master.connect(comp);comp.connect(audio.ctx.destination);return true;
+}
+function tone(freq,time,duration,type="sine",gain=.12){
+ const osc=audio.ctx.createOscillator(),g=audio.ctx.createGain(),filter=audio.ctx.createBiquadFilter();
+ osc.type=type;osc.frequency.value=freq;filter.type="lowpass";filter.frequency.value=1400;
+ g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(gain,time+.08);g.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ osc.connect(filter);filter.connect(g);g.connect(audio.master);osc.start(time);osc.stop(time+duration+.1);
+}
+function playChord(){
+ const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,349.23]];
+ const chord=chords[audio.step%chords.length],now=audio.ctx.currentTime;
+ tone(chord[0]/2,now,3.8,"sine",.16);chord.forEach((f,i)=>tone(f,now+i*.06,3.6,i%2?"triangle":"sine",.055));
+ tone(72,now,.28,"sine",.18);tone(72,now+2,.28,"sine",.14);audio.step++;
+}
+function toggleMusic(){
+ if(!ensureAudio()){alert("Ambient audio is not available in this browser.");return}
+ audio.ctx.resume();
+ if(audio.playing){clearInterval(audio.musicTimer);audio.playing=false}
+ else{audio.playing=true;playChord();audio.musicTimer=setInterval(playChord,4000)}
+ window.__vaultPlaying=audio.playing;$("#musicToggle").textContent=audio.playing?"Pause lo-fi":"Play lo-fi";applyScene();
+}
+function toggleRain(){
+ if(!ensureAudio()){alert("Ambient audio is not available in this browser.");return}
+ audio.ctx.resume();
+ if(audio.rain){audio.rainGain.gain.linearRampToValueAtTime(0,audio.ctx.currentTime+.5);const src=audio.rainSource;setTimeout(()=>{try{src.stop()}catch{}},600);audio.rain=false}
+ else{
+  const buffer=audio.ctx.createBuffer(1,audio.ctx.sampleRate*2,audio.ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  const source=audio.ctx.createBufferSource();source.buffer=buffer;source.loop=true;
+  const filter=audio.ctx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=1150;
+  audio.rainGain=audio.ctx.createGain();audio.rainGain.gain.value=0;audio.rainGain.gain.linearRampToValueAtTime(.16,audio.ctx.currentTime+.8);
+  source.connect(filter);filter.connect(audio.rainGain);audio.rainGain.connect(audio.master);source.start();audio.rainSource=source;audio.rain=true;
+ }
+ $("#rainToggle").textContent=audio.rain?"Stop rain":"Rain sound";
+}
+function playMeow(){
+ if(!ensureAudio())return;audio.ctx.resume();const now=audio.ctx.currentTime,osc=audio.ctx.createOscillator(),g=audio.ctx.createGain();
+ osc.type="sine";osc.frequency.setValueAtTime(620,now);osc.frequency.exponentialRampToValueAtTime(980,now+.16);osc.frequency.exponentialRampToValueAtTime(520,now+.42);
+ g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.12,now+.08);g.gain.exponentialRampToValueAtTime(.0001,now+.45);
+ osc.connect(g);g.connect(audio.master);osc.start(now);osc.stop(now+.5);
+}
+$("#musicToggle").addEventListener("click",toggleMusic);
+$("#sceneVinyl").addEventListener("click",toggleMusic);
+$("#rainToggle").addEventListener("click",toggleRain);
+$("#volumeSlider").addEventListener("input",e=>{if(audio.master)audio.master.gain.value=e.target.value/100*.8});
+applyScene();
+renderAll();

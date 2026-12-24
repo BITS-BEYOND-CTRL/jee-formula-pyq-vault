@@ -43,12 +43,45 @@
   <article class="stat card"><span id="statWeak">0</span><small>weak formulas</small></article>
  </section>
 
+ <section class="panel lofi-panel" id="focusRoom">
+  <div class="section-heading"><div><p class="eyebrow">Lo-fi focus room</p><h2>Your animated formula room.</h2><p class="muted">Tap the window, lamp, vinyl or cat. Music and rain are generated in your browser — no downloads or trackers.</p></div>
+  <div class="toolbar scene-buttons" role="group" aria-label="Choose scene">
+   <button class="button small scene-button" data-scene="rainy" type="button">Rainy Night</button>
+   <button class="button small scene-button" data-scene="sakura" type="button">Sakura Dawn</button>
+   <button class="button small scene-button" data-scene="sunset" type="button">Cozy Sunset</button>
+   <button class="button small scene-button" data-scene="forest" type="button">Forest Morning</button>
+  </div></div>
+  <div class="lofi-scene scene-rainy" id="lofiScene">
+   <button class="scene-window" id="sceneWindow" type="button" aria-label="Change scene">
+    <span class="scene-stars"></span><span class="scene-moon"></span>
+    <span class="scene-city"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="scene-rain"></span><span class="scene-particles" id="sceneParticles"></span>
+   </button>
+   <div class="scene-shelf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <div class="scene-desk" aria-hidden="true"></div>
+   <button class="scene-lamp" id="sceneLamp" type="button" aria-label="Toggle lamp"><span></span></button>
+   <div class="scene-laptop" aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
+   <button class="scene-vinyl" id="sceneVinyl" type="button" aria-label="Play or pause lo-fi music"><span></span></button>
+   <div class="scene-coffee" aria-hidden="true"><i></i><i></i></div>
+   <button class="scene-cat" id="sceneCat" type="button" aria-label="Say hello to the cat"><span class="cat-ear left"></span><span class="cat-ear right"></span><span class="cat-eye left"></span><span class="cat-eye right"></span><span class="cat-tail"></span></button>
+   <div class="scene-plant" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div class="scene-clock" id="sceneClock">25:00</div>
+   <div class="scene-message" id="sceneMessage">Rain outside, warm lamp inside. Recall one formula.</div>
+  </div>
+  <div class="button-row">
+   <button class="button primary" id="musicToggle" type="button">Play lo-fi</button>
+   <button class="button" id="rainToggle" type="button">Rain sound</button>
+   <button class="button" id="timerToggle" type="button">Start 25-min focus</button>
+   <button class="button" id="fullscreenFocus" type="button">Full-screen focus</button>
+   <label class="volume-label">Volume <input id="volumeSlider" type="range" min="0" max="100" value="45"></label>
+  </div>
+ </section>
  <section class="panel" id="flashcards">
   <div class="section-heading">
    <div><p class="eyebrow">Flashcard mode</p><h2>Recall before you reveal.</h2><p class="muted">Tap the card or press Space to flip. Mark honestly — weak cards return sooner.</p></div>
    <div class="toolbar">
     <select id="deckSubject" aria-label="Deck subject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Maths</option></select>
-    <select id="deckMode" aria-label="Deck mode"><option value="all">All cards</option><option value="weak">Weak only</option><option value="new">Not reviewed</option><option value="daily">Daily challenge</option></select>
+    <select id="deckMode" aria-label="Deck mode"><option value="all">All cards</option><option value="weak">Weak only</option><option value="new">Not reviewed</option><option value="daily">Daily challenge</option><option value="due">Due today</option><option value="sprint">60-second sprint</option></select>
     <button class="button" id="shuffleDeck" type="button">Shuffle</button>
    </div>
   </div>
@@ -75,6 +108,17 @@
    <button class="button primary" id="knowCard" type="button">I know this ✓</button>
    <button class="button" id="nextCard" type="button">Next →</button>
   </div>
+  <div class="confidence-row" aria-label="Confidence rating">
+   <span>Confidence</span>
+   <button class="confidence-button" data-confidence="1" type="button">1</button>
+   <button class="confidence-button" data-confidence="2" type="button">2</button>
+   <button class="confidence-button" data-confidence="3" type="button">3</button>
+   <button class="confidence-button" data-confidence="4" type="button">4</button>
+   <button class="confidence-button" data-confidence="5" type="button">5</button>
+   <span class="muted" id="dueText">Due date appears after review.</span>
+   <span class="sprint-clock" id="sprintClock"></span>
+  </div>
+  <p class="muted shortcuts">Keyboard: Space flip · K know · W weak · ←/→ move · 1–5 confidence</p>
  </section>
 
  <section class="panel" id="library">
@@ -120,6 +164,15 @@
   </div>
  </section>
 
+ <section class="panel" id="analytics">
+  <p class="eyebrow">Advanced analytics</p><h2>See exactly what to fix next.</h2>
+  <div class="analytics-grid">
+   <article class="analytics-card"><h3>Subject mastery</h3><div id="subjectMastery" class="accuracy-list"></div></article>
+   <article class="analytics-card"><h3>Weakest chapters</h3><div id="weakChapters" class="rank-list"></div></article>
+   <article class="analytics-card"><h3>PYQ performance</h3><div id="pyqInsights" class="insight-grid"></div><div id="pyqTrend" class="trend-chart" aria-label="PYQ accuracy trend"></div></article>
+   <article class="analytics-card"><h3>14-day review activity</h3><div id="reviewHeatmap" class="heatmap"></div><h3 class="subsection">Achievements</h3><div id="achievements" class="badge-row"></div></article>
+  </div>
+ </section>
  <section class="panel" id="security">
   <p class="eyebrow">Privacy & backup</p><h2>Your progress stays on this device.</h2>
   <p class="muted">No account, backend, ads or trackers. Export a backup to move progress between Mac, Windows, Linux, Android and iOS.</p>
