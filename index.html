@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="JEE Formula and PYQ Vault — flashcards, weak-formula revision, daily challenge and previous-year question practice tracking.">
+<meta name="theme-color" content="#171126">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>JEE Formula & PYQ Vault</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="eyebrow">JEE Main · Formula recall + PYQ practice</p>
+   <h1>JEE Formula<br>& PYQ Vault</h1>
+   <p class="lede">Flip flashcards, expose weak formulas, complete a daily challenge and track previous-year question practice — privately, on every device.</p>
+   <div class="button-row">
+    <a class="button primary" href="#flashcards">Start flashcards</a>
+    <a class="button ghost" href="#pyq">Log PYQ practice</a>
+    <button class="button ghost" id="themeToggle" type="button">Dark mode</button>
+    <button class="button ghost" id="animationToggle" type="button" aria-pressed="true">Animations on</button>
+   </div>
+  </div>
+  <aside class="vault-card" aria-label="Vault summary">
+   <div class="vault-ring"><strong id="masteryPercent">0%</strong><span>formula mastery</span></div>
+   <div class="vault-mini"><span><strong id="knownCount">0</strong> known</span><span><strong id="weakCount">0</strong> weak</span><span><strong id="pyqAccuracy">—</strong> PYQ accuracy</span></div>
+   <p id="dailyMessage">Today’s challenge is ready.</p>
+  </aside>
+ </div>
+</header>
+<main class="wrap">
+ <section class="stats" aria-label="Statistics">
+  <article class="stat card"><span id="statTotal">0</span><small>formula cards</small></article>
+  <article class="stat card"><span id="statReviewed">0</span><small>reviewed today</small></article>
+  <article class="stat card"><span id="statStreak">0</span><small>day streak</small></article>
+  <article class="stat card"><span id="statPyq">0</span><small>PYQs attempted</small></article>
+  <article class="stat card"><span id="statCorrect">0</span><small>PYQs correct</small></article>
+  <article class="stat card"><span id="statWeak">0</span><small>weak formulas</small></article>
+ </section>
+
+ <section class="panel" id="flashcards">
+  <div class="section-heading">
+   <div><p class="eyebrow">Flashcard mode</p><h2>Recall before you reveal.</h2><p class="muted">Tap the card or press Space to flip. Mark honestly — weak cards return sooner.</p></div>
+   <div class="toolbar">
+    <select id="deckSubject" aria-label="Deck subject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Maths</option></select>
+    <select id="deckMode" aria-label="Deck mode"><option value="all">All cards</option><option value="weak">Weak only</option><option value="new">Not reviewed</option><option value="daily">Daily challenge</option></select>
+    <button class="button" id="shuffleDeck" type="button">Shuffle</button>
+   </div>
+  </div>
+  <div class="deck-progress"><div class="progress-track"><span id="deckProgress"></span></div><span id="deckPosition">0 / 0</span></div>
+  <div class="flashcard-scene">
+   <button class="flashcard" id="flashcard" type="button" aria-label="Flip formula card">
+    <span class="card-face card-front">
+      <span class="card-meta"><span id="cardSubject">Physics</span><span id="cardChapter">Chapter</span></span>
+      <strong id="cardTitle">Formula</strong>
+      <span id="cardPrompt">Recall the formula, conditions and common trap.</span>
+      <small>Tap to reveal</small>
+    </span>
+    <span class="card-face card-back">
+      <span class="card-meta"><span>Formula</span><span id="cardStatus">New</span></span>
+      <strong id="cardFormula">—</strong>
+      <span id="cardNotes">Notes</span>
+      <small id="cardTrap">Common trap</small>
+    </span>
+   </button>
+  </div>
+  <div class="button-row center">
+   <button class="button" id="prevCard" type="button">← Previous</button>
+   <button class="button danger" id="dontKnow" type="button">Don’t know</button>
+   <button class="button primary" id="knowCard" type="button">I know this ✓</button>
+   <button class="button" id="nextCard" type="button">Next →</button>
+  </div>
+ </section>
+
+ <section class="panel" id="library">
+  <div class="section-heading">
+   <div><p class="eyebrow">Formula library</p><h2>Search the vault.</h2></div>
+   <div class="toolbar"><input id="searchInput" type="search" placeholder="Search formula, chapter or trap…"><select id="librarySubject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Maths</option></select><select id="libraryStatus"><option value="all">All statuses</option><option value="known">Known</option><option value="weak">Weak</option><option value="new">Not reviewed</option></select></div>
+  </div>
+  <p class="muted" id="libraryCount"></p>
+  <div class="formula-grid" id="formulaGrid"></div>
+  <form class="inline-form" id="customForm">
+   <h3>Add your own formula</h3>
+   <label>Subject<select id="customSubject"><option>Physics</option><option>Chemistry</option><option>Maths</option></select></label>
+   <label>Chapter<input id="customChapter" maxlength="60" required placeholder="e.g. Rotational Motion"></label>
+   <label>Title<input id="customTitle" maxlength="80" required placeholder="e.g. Torque"></label>
+   <label class="wide">Formula<input id="customFormula" maxlength="180" required placeholder="τ = r × F"></label>
+   <label class="wide">Note / trap<input id="customNotes" maxlength="220" placeholder="When to use it and what to watch for"></label>
+   <button class="button primary" type="submit">Add card</button>
+  </form>
+ </section>
+
+ <section class="two-column" id="pyq">
+  <div class="panel">
+   <p class="eyebrow">PYQ practice</p><h2>Log a practice set.</h2>
+   <p class="muted">Use questions from your own book, coaching material or official papers. This vault tracks performance without copying question content.</p>
+   <form class="stack-form" id="pyqForm">
+    <div class="form-grid">
+     <label>Subject<select id="pyqSubject"><option>Physics</option><option>Chemistry</option><option>Maths</option></select></label>
+     <label>Chapter<input id="pyqChapter" maxlength="70" required placeholder="e.g. Current Electricity"></label>
+     <label>Paper year<input id="pyqYear" type="number" min="2000" max="2027" required></label>
+     <label>Attempted<input id="pyqAttempted" type="number" min="1" max="300" required></label>
+     <label>Correct<input id="pyqCorrect" type="number" min="0" max="300" required></label>
+     <label>Minutes<input id="pyqMinutes" type="number" min="1" max="600" required></label>
+    </div>
+    <label>Mistake / learning note<textarea id="pyqNotes" rows="3" maxlength="300" placeholder="What went wrong? What will you do next time?"></textarea></label>
+    <button class="button primary" type="submit">Save PYQ set</button>
+   </form>
+  </div>
+  <div class="panel">
+   <p class="eyebrow">Performance</p><h2>PYQ accuracy</h2>
+   <div id="subjectAccuracy" class="accuracy-list"></div>
+   <h3 class="subsection">Recent practice</h3>
+   <div id="pyqList" class="pyq-list"></div>
+  </div>
+ </section>
+
+ <section class="panel" id="security">
+  <p class="eyebrow">Privacy & backup</p><h2>Your progress stays on this device.</h2>
+  <p class="muted">No account, backend, ads or trackers. Export a backup to move progress between Mac, Windows, Linux, Android and iOS.</p>
+  <div class="button-row">
+   <button class="button" id="exportBackup" type="button">Export backup</button>
+   <label class="button file-button">Import backup<input id="importBackup" type="file" accept="application/json"></label>
+   <button class="button danger" id="resetVault" type="button">Reset vault</button>
+  </div>
+  <p class="muted" id="backupStatus" role="status"></p>
+ </section>
+</main>
+<footer class="wrap footer">Built for focused JEE revision · Works offline after the first visit</footer>
+<template id="formulaTemplate">
+ <article class="formula-card card">
+  <div class="formula-top"><span class="subject-badge"></span><span class="status-badge"></span></div>
+  <p class="chapter"></p><h3></h3><p class="formula"></p><p class="notes"></p><p class="trap"></p>
+  <div class="button-row"><button class="button small study-card" type="button">Study card</button><button class="button small delete-card" type="button">Delete</button></div>
+ </article>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
