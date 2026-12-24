@@ -25,3 +25,6 @@
 - PYQ practice logging with subject accuracy analytics.
 - Custom cards, streaks, mastery tracking and private backups.
 - Responsive, installable, offline cross-platform experience.
+
+## 2026-12-24 polish
+- Accessibility focus states, reduced-motion scroll safety, full-project audit.
