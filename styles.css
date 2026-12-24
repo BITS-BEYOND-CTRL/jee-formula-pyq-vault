@@ -104,3 +104,5 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px
 
 /* rain removed 2026-12-24 */
 .rain,.rain-layer,.room-rain,[class*='rain']{display:none!important;animation:none!important}
+
+.scene-rain,.scene-rainy .scene-particles{display:none!important}.cat-tail{display:none!important}
