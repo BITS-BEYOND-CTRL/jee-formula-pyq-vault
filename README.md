@@ -34,3 +34,7 @@ between devices. See [SECURITY.md](SECURITY.md).
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+
+## APEX standard
+Part of Nilesh Bugalia's 9-project portfolio. Built in public, versioned, documented, and continuously upgraded.
