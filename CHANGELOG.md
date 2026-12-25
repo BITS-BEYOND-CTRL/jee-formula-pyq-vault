@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] - 2026-12-25
+
+### Added
+- OSS launch polish: CONTRIBUTING guide, issue/PR templates, README badges + live preview.
+
 ## [2.0.0] - 2026-12-24
 
 ### Added
