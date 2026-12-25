@@ -1,5 +1,7 @@
 # JEE Formula & PYQ Vault
 
+> 🌐 **Live website:** [https://bits-beyond-ctrl.github.io/jee-formula-pyq-vault/](https://bits-beyond-ctrl.github.io/jee-formula-pyq-vault/) — quick look, no install needed.
+
 A private, animated formula-flashcard and previous-year-question practice
 tracker for JEE Main.
 
